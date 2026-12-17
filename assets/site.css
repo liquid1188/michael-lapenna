@@ -381,6 +381,13 @@ footer{border-top:3px solid var(--gold)}
 .q-on{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brick);font-weight:700;margin-bottom:14px}
 .q-on i{text-transform:none;letter-spacing:.02em;font-size:14px}
 @media (max-width:800px){.q-pair{grid-template-columns:1fr;gap:44px}.q-pair .big-q+.big-q{padding-top:40px;border-top:1px solid var(--rule)}}
+.big-q cite i{display:inline-block;text-wrap:balance}
+.q-readers{margin-top:56px}
+.q-readers:before{content:"";display:block;border-top:1px solid var(--rule);margin-bottom:56px}
+.q-readers.q-pair:before{grid-column:1/-1;margin-bottom:0}
+.q-readers:not(.q-pair) .big-q{max-width:720px}
+.q-readers:not(.q-pair) .big-q p{font-size:clamp(19px,1.7vw,23px);text-wrap:balance}
+@media (max-width:800px){.q-readers{margin-top:44px}.q-readers:before{margin-bottom:40px}}
 .age li{display:block;padding:0}
 .age li a{display:flex;gap:16px;align-items:center;padding:10px 0;text-decoration:none;color:inherit}
 .age li a b{color:var(--ink);transition:color .2s}

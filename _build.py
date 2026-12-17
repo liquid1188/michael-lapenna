@@ -150,6 +150,12 @@ def page(fname,title,desc,body):
 def cover(b,cls='cv',lazy=True):
     return f'<img class="{cls}" src="{b["src"]}" width="{b["w"]}" height="{b["h"]}" alt="Cover of {b["title"]}"{" loading=\"lazy\"" if lazy else ""}>'
 def buys(b,cls='sm'): return '' if not b['buy'] else '<div class="buy">'+''.join(f'<a class="btn {cls}{" ghost" if i else ""}" href="{u}" target="_blank" rel="noopener">{t}</a>' for i,(t,u) in enumerate(b['buy']))+'</div>'
+def reader_quotes():
+    """Quotes from young readers, shown under the endorsement pair on the home page."""
+    rq=[e for e in S.get("reader_endorsements",[]) if e.get("quote")]
+    if not rq: return ''
+    label='From a young reader' if len(rq)==1 else 'From young readers'
+    return f'<div class="wrap q-readers{" q-pair" if len(rq)>1 else ""}">'+''.join(f'<blockquote class="big-q"><span class="q-on">{label if (i==0 or len(rq)>1) else ""}</span><p>“{md(e["quote"])}”</p><cite><b>{md(e["name"])}</b>{", "+md(e["credit"]) if e.get("credit") else ""}</cite></blockquote>' for i,e in enumerate(rq))+'</div>'
 def visit_cards(): return '<div class="v-grid">'+''.join(f'<article class="v-card"><img class="v-ph" src="assets/photos/{ph}" alt="{alt}" loading="lazy" width="1000" height="640"><div class="v-body"><h3>{t}</h3><p>{d}</p><a class="v-go" href="contact.html?topic={"signing" if k=="store" else "visit"}">{"Ask about a signing" if k=="store" else "Request a visit"}</a></div></article>' for k,ph,alt,t,d in VISITS)+'</div>'
 
 P={}
@@ -195,7 +201,7 @@ P['index.html']=('Michael LaPenna | The LaRosa Sisters Catholic Mysteries for Ki
 
 <section class="band quote-band"><div class="wrap q-pair">
   {''.join(f'<blockquote class="big-q"><span class="q-on">On <i>{_html.escape(e["book"])}</i></span><p>“{md(e["quote"])}”</p><cite><b>{md(e["name"])}</b>, {md(e.get("credit",""))}</cite></blockquote>' for e in S.get("home_endorsements",[]))}
-</div></section>
+</div>{reader_quotes()}</section>
 
 <section class="band on-dark"><div class="wrap">
   <div class="sec-h"><p class="kicker">Reading order</p><h2>The series so far</h2></div>

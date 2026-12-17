@@ -81,6 +81,17 @@ collections:
               - { name: quote, label: Quote, widget: text, hint: "Without quotation marks. Use … to mark a cut." }
               - { name: name, label: Name }
               - { name: credit, label: Who they are, required: false }
+          - name: reader_endorsements
+            label: Young reader quotes (home page)
+            label_singular: Reader quote
+            widget: list
+            required: false
+            summary: "{{fields.name}}, {{fields.credit}}"
+            hint: "Shown under the two endorsements on the home page. Use a first name only for a child."
+            fields:
+              - { name: quote, label: Quote, widget: text, hint: "Without quotation marks." }
+              - { name: name, label: First name }
+              - { name: credit, label: Grade or age, required: false }
           - name: press_endorsements
             label: Press kit endorsements (short)
             label_singular: Endorsement
